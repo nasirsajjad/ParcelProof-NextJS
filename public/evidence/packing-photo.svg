@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <rect width="900" height="600" fill="#eef0f3"/>
+  <rect x="150" y="150" width="600" height="330" rx="18" fill="#d6d9df"/>
+  <rect x="215" y="205" width="470" height="220" rx="12" fill="#b9bec6"/>
+  <rect x="260" y="250" width="380" height="130" rx="8" fill="#f7f8fa" stroke="#aeb3bb" stroke-width="8"/>
+  <path d="M260 250l190 95 190-95" fill="none" stroke="#dc161f" stroke-width="10"/>
+  <rect x="350" y="115" width="200" height="70" rx="8" fill="#17191d"/>
+  <text x="450" y="158" text-anchor="middle" fill="#fff" font-family="Arial" font-size="24" font-weight="700">PARCELPROOF</text>
+  <circle cx="450" cy="85" r="38" fill="#dc161f"/>
+  <path d="M430 88l20 18 38-48" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+</svg>
