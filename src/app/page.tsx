@@ -23,7 +23,7 @@ export default function DashboardPage() {
           <div className="text-xs font-bold uppercase tracking-wider text-[#DC161F]">
             Courier Evidence Dashboard
           </div>
-          <h1 className="mt-1 text-2xl font-bold text-[#202329]">Dashboard</h1>
+          <h1 className="mt-1 text-2xl font-bold text-[#202329]">Shipment Overview</h1>
           <p className="mt-1 text-sm text-[#667085]">
             Monitor shipments and inspect verified packing records across {companyName}.
           </p>
