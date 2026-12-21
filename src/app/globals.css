@@ -1,17 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --brand-red: #DC161F;
-  --red-hover: #B90F18;
-  --sidebar: #17191D;
   --background: #F5F6F8;
-  --card: #FFFFFF;
   --text: #202329;
-  --muted: #667085;
-  --border: #E5E7EB;
-  --success: #16805D;
-  --warning: #D97706;
-  --error: #C62828;
 }
 
 body {
@@ -42,3 +33,11 @@ h1, h2, h3, h4, h5, h6 {
   background: #C9CDD3;
   border-radius: 999px;
 }
+
+:focus-visible {
+  outline: 3px solid #b90f18;
+  outline-offset: 2px;
+}
+
+aside :focus-visible { outline-color: white; }
+html { scroll-padding-block: 80px 52px; }

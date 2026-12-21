@@ -1,9 +1,9 @@
 import type { ParcelStatus } from "@/types/parcel";
 
 const styles: Record<ParcelStatus, string> = {
-  Delivered: "bg-[#ECF7F2] text-[#16805D]",
-  "In Transit": "bg-[#FFF7E8] text-[#D97706]",
-  Pending: "bg-[#EEF2F6] text-[#667085]",
+  Delivered: "bg-[#ECF7F2] text-[#106746]",
+  "In Transit": "bg-[#FFF7E8] text-[#934800]",
+  Pending: "bg-[#EEF2F6] text-[#505968]",
   Returned: "bg-[#FDEBEC] text-[#C62828]",
 };
 

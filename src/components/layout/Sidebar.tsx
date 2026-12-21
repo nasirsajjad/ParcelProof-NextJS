@@ -31,6 +31,8 @@ export default function Sidebar() {
         onClick={() => setOpen(true)}
         className="fixed left-4 top-4 z-40 rounded-lg border border-[#E5E7EB] bg-white p-2 text-[#202329] md:hidden"
         aria-label="Open navigation"
+        aria-expanded={open}
+        aria-controls="navigation"
       >
         <Menu size={20} />
       </button>
@@ -45,8 +47,10 @@ export default function Sidebar() {
       )}
 
       <aside
-        className={`fixed bottom-0 left-0 top-[70px] z-50 flex w-[250px] flex-col border-r border-[#262A33] bg-[#17191D] text-white transition-transform duration-200 md:sticky md:z-20 md:h-[calc(100vh-70px)] md:translate-x-0 ${
-          open ? "translate-x-0" : "-translate-x-full"
+        id="navigation"
+        onKeyDown={(event) => { if (event.key === "Escape") setOpen(false); }}
+        className={`fixed bottom-0 left-0 top-[70px] z-50 flex w-[250px] flex-col border-r border-[#262A33] bg-[#17191D] text-white md:visible md:sticky md:z-20 md:h-[calc(100vh-70px)] md:translate-x-0 ${
+          open ? "translate-x-0" : "invisible -translate-x-full"
         }`}
       >
         <div className="flex h-[70px] items-center justify-between px-5 md:hidden">
@@ -68,6 +72,7 @@ export default function Sidebar() {
             return (
               <Link
                 key={item.href}
+                aria-current={active ? "page" : undefined}
                 href={item.href}
                 onClick={() => setOpen(false)}
                 className={`flex items-center gap-3 rounded-lg px-3.5 py-2.5 text-sm font-medium transition ${

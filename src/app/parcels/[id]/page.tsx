@@ -63,7 +63,7 @@ export default async function ParcelDetailsPage({
                     <div className="text-sm font-bold">{item.type}</div>
                     <div className="mt-0.5 text-xs text-[#667085]">{formatDate(item.date)}</div>
                   </div>
-                  <span className="rounded-full bg-[#ECF7F2] px-2.5 py-1 text-[10px] font-bold text-[#16805D]">Verified</span>
+                  <span className="rounded-full bg-[#ECF7F2] px-2.5 py-1 text-[10px] font-bold text-[#106746]">Sample</span>
                 </div>
               </article>
             ))}

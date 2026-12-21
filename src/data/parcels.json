@@ -82,7 +82,7 @@
     "value": 15750,
     "product": "Kitchen Appliance Set",
     "evidence": [
-      {"type": "Packing Video", "date": "2026-12-15", "image": "/evidence/packing-photo.svg"}
+      {"type": "Packing Photo", "date": "2026-12-15", "image": "/evidence/packing-photo.svg"}
     ]
   },
   {
@@ -168,7 +168,7 @@
     "value": 42000,
     "product": "Sports Equipment Kit",
     "evidence": [
-      {"type": "Packing Video", "date": "2026-12-11", "image": "/evidence/packing-photo.svg"}
+      {"type": "Packing Photo", "date": "2026-12-11", "image": "/evidence/packing-photo.svg"}
     ]
   },
   {

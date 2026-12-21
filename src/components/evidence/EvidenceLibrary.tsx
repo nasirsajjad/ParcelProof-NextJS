@@ -2,12 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ShieldCheck, X } from "lucide-react";
-import { useState } from "react";
+import { X } from "lucide-react";
+import { useRef, useState } from "react";
 import type { Parcel } from "@/types/parcel";
 import { formatDate } from "@/lib/parcels";
 
 export default function EvidenceLibrary({ parcels }: { parcels: Parcel[] }) {
+  const dialog = useRef<HTMLDialogElement>(null);
   const [preview, setPreview] = useState<{
     parcel: Parcel;
     type: string;
@@ -29,7 +30,10 @@ export default function EvidenceLibrary({ parcels }: { parcels: Parcel[] }) {
           >
             <button
               type="button"
-              onClick={() => setPreview(item)}
+              onClick={() => {
+                setPreview(item);
+                dialog.current?.showModal();
+              }}
               className="relative block h-44 w-full bg-[#F5F6F8]"
               aria-label={`Preview ${item.type} for ${item.parcel.id}`}
             >
@@ -40,8 +44,8 @@ export default function EvidenceLibrary({ parcels }: { parcels: Parcel[] }) {
                 sizes="(max-width: 768px) 100vw, 33vw"
                 className="object-cover"
               />
-              <span className="absolute right-3 top-3 flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-[#16805D]">
-                <ShieldCheck size={12} /> Verified
+              <span className="absolute right-3 top-3 flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-[#106746]">
+                Sample
               </span>
             </button>
             <div className="p-4">
@@ -72,16 +76,16 @@ export default function EvidenceLibrary({ parcels }: { parcels: Parcel[] }) {
         ))}
       </div>
 
-      {preview && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/65 p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${preview.type} preview`}
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) setPreview(null);
-          }}
-        >
+      <dialog
+        ref={dialog}
+        aria-label="Packing evidence preview"
+        onClose={() => setPreview(null)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialog.current?.close();
+        }}
+        className="m-auto w-[92vw] max-w-4xl rounded-xl backdrop:bg-black/65"
+      >
+        {preview && (
           <div className="w-full max-w-4xl overflow-hidden rounded-xl border border-[#E5E7EB] bg-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-[#E5E7EB] px-5 py-4">
               <div>
@@ -92,14 +96,14 @@ export default function EvidenceLibrary({ parcels }: { parcels: Parcel[] }) {
               </div>
               <button
                 type="button"
-                onClick={() => setPreview(null)}
+                onClick={() => dialog.current?.close()}
                 className="rounded-lg p-2 text-[#667085] hover:bg-[#F5F6F8] hover:text-[#202329]"
                 aria-label="Close preview"
               >
                 <X size={20} />
               </button>
             </div>
-            <div className="relative h-[60vh] min-h-[360px] bg-[#F5F6F8]">
+            <div className="relative h-[60vh] bg-[#F5F6F8]">
               <Image
                 src={preview.image}
                 alt={`${preview.type} for ${preview.parcel.trackingNumber}`}
@@ -109,8 +113,8 @@ export default function EvidenceLibrary({ parcels }: { parcels: Parcel[] }) {
               />
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </dialog>
     </>
   );
 }

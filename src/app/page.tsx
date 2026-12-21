@@ -12,7 +12,7 @@ export default function DashboardPage() {
   const stats = [
     { label: "Total Parcels", value: parcelData.length, icon: Package, color: "text-[#202329]" },
     { label: "Delivered", value: delivered, icon: CheckCircle2, color: "text-[#16805D]" },
-    { label: "In Transit", value: inTransit, icon: Truck, color: "text-[#D97706]" },
+    { label: "In Transit", value: inTransit, icon: Truck, color: "text-[#A65300]" },
     { label: "Pending", value: pending, icon: Package, color: "text-[#667085]" },
   ];
 
@@ -25,7 +25,7 @@ export default function DashboardPage() {
           </div>
           <h1 className="mt-1 text-2xl font-bold text-[#202329]">Shipment Overview</h1>
           <p className="mt-1 text-sm text-[#667085]">
-            Monitor shipments and inspect verified packing records across {companyName}.
+            Monitor shipments and inspect sample packing records across {companyName}.
           </p>
         </div>
         <div className="flex flex-wrap gap-2.5">

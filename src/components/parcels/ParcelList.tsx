@@ -40,29 +40,32 @@ export default function ParcelList({ parcels }: { parcels: Parcel[] }) {
           <div className="relative flex-1">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#667085]" size={16} />
             <input
+              aria-label="Search parcels"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search tracking number, recipient or destination..."
-              className="h-10 w-full rounded-lg border border-[#E5E7EB] bg-[#F5F6F8] pl-10 pr-4 text-sm outline-none focus:border-[#DC161F] focus:bg-white"
+              className="h-10 w-full rounded-lg border border-[#E5E7EB] bg-[#F5F6F8] pl-10 pr-4 text-sm focus:border-[#DC161F] focus:bg-white"
             />
           </div>
           <select
+            aria-label="Shipment status"
             value={status}
             onChange={(event) => setStatus(event.target.value)}
-            className="h-10 rounded-lg border border-[#E5E7EB] bg-white px-3 text-sm outline-none focus:border-[#DC161F]"
+            className="h-10 rounded-lg border border-[#E5E7EB] bg-white px-3 text-sm focus:border-[#DC161F]"
           >
-            <option>All</option>
+            <option value="All">All statuses</option>
             <option>Delivered</option>
             <option>In Transit</option>
             <option>Pending</option>
             <option>Returned</option>
           </select>
           <select
+            aria-label="Courier"
             value={courier}
             onChange={(event) => setCourier(event.target.value)}
-            className="h-10 rounded-lg border border-[#E5E7EB] bg-white px-3 text-sm outline-none focus:border-[#DC161F]"
+            className="h-10 rounded-lg border border-[#E5E7EB] bg-white px-3 text-sm focus:border-[#DC161F]"
           >
-            <option>All</option>
+            <option value="All">All couriers</option>
             <option>TCS</option>
             <option>Leopards</option>
             <option>M&amp;P</option>
@@ -113,7 +116,7 @@ export default function ParcelList({ parcels }: { parcels: Parcel[] }) {
                     <td className="px-4 py-3.5"><StatusBadge status={parcel.status} /></td>
                     <td className="px-4 py-3.5">{formatCurrency(parcel.value)}</td>
                     <td className="px-4 py-3.5 text-right">
-                      <Link href={`/parcels/${parcel.id}`} className="font-bold text-[#DC161F]">View</Link>
+                      <Link aria-label={`View ${parcel.id}`} href={`/parcels/${parcel.id}`} className="font-bold text-[#DC161F]">View</Link>
                     </td>
                   </tr>
                 ))}
