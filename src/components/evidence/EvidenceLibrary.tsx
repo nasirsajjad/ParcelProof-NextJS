@@ -5,12 +5,14 @@ import Link from "next/link";
 import { X } from "lucide-react";
 import { useRef, useState } from "react";
 import type { Parcel } from "@/types/parcel";
-import { formatDate } from "@/lib/parcels";
+import { formatDate } from "@/lib/format";
 
-export default function EvidenceLibrary({ parcels }: { parcels: Parcel[] }) {
+type EvidenceRow = Pick<Parcel, "id" | "trackingNumber" | "courier" | "evidence">;
+
+export default function EvidenceLibrary({ parcels }: { parcels: EvidenceRow[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [preview, setPreview] = useState<{
-    parcel: Parcel;
+    parcel: EvidenceRow;
     type: string;
     date: string;
     image: string;

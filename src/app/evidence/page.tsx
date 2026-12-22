@@ -9,7 +9,7 @@ export default function EvidencePage() {
         <p className="mt-1 text-sm text-[#667085]">Review evidence records associated with parcel shipments.</p>
       </div>
 
-      <EvidenceLibrary parcels={parcelData} />
+      <EvidenceLibrary parcels={parcelData.map(({ id, trackingNumber, courier, evidence }) => ({ id, trackingNumber, courier, evidence }))} />
     </div>
   );
 }

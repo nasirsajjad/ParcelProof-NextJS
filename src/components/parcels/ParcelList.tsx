@@ -5,7 +5,7 @@ import { Search, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import type { Parcel } from "@/types/parcel";
 import StatusBadge from "@/components/common/StatusBadge";
-import { formatCurrency, formatDate } from "@/lib/parcels";
+import { formatCurrency, formatDate } from "@/lib/format";
 
 export default function ParcelList({ parcels }: { parcels: Parcel[] }) {
   const [search, setSearch] = useState("");
